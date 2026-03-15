@@ -1,0 +1,4 @@
+# Thêm mỗi URL video trên một dòng
+# Ví dụ:
+# https://www.youtube.com/watch?v=QNVkku8z7es
+https://www.youtube.com/watch?v=tHhYvCVyRcQ

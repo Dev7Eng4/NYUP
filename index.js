@@ -17,6 +17,8 @@ const CHOICES = [
   { name: 'Ghép frame thành video', value: 'joinFrames' },
   { name: 'Modify pixel (decode → modify → encode)', value: 'modifyPixel' },
   { name: 'Remake video (xử lý chống fingerprint)', value: 'remake' },
+  { name: 'Remake video subtle (tinh tế, video vẫn xem bình thường)', value: 'remakeSubtle' },
+  { name: 'Edit video (crop 40% viền + overlay + text giữa màn hình)', value: 'edit' },
   { name: 'Thoát', value: 'exit' },
 ];
 
@@ -172,6 +174,16 @@ async function main() {
     case 'remake': {
       const videoPath = await selectVideoFile();
       if (videoPath) await runPythonScript(path.join(scriptDir, 'remake.py'), [videoPath]);
+      break;
+    }
+    case 'remakeSubtle': {
+      const videoPath = await selectVideoFile();
+      if (videoPath) await runPythonScript(path.join(scriptDir, 'remake.py'), [videoPath, '--subtle']);
+      break;
+    }
+    case 'edit': {
+      const videoPath = await selectVideoFile();
+      if (videoPath) await runScript(path.join(scriptDir, 'edit.js'), [videoPath], { EDIT_VIDEO_PATH: videoPath });
       break;
     }
     case 'test': {

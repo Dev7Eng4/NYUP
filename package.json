@@ -12,6 +12,8 @@
     "cut:cuts": "node cutScene.js --cuts"
   },
   "dependencies": {
+    "@prevter/tiktok-scraper": "^1.0.1",
+    "axios": "^1.13.6",
     "debug": "^4.3.4",
     "inquirer": "^9.2.23",
     "sharp": "^0.33.5",

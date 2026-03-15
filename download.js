@@ -97,7 +97,7 @@ async function downloadVideo(url) {
       format: 'bv*+ba/best',
       mergeOutputFormat: 'mp4',
     },
-    { stdio: 'inherit' }
+    { stdio: 'inherit' },
   );
 
   // 3. Tách audio riêng (MP3): thử download → fallback FFmpeg từ MP4
@@ -111,7 +111,7 @@ async function downloadVideo(url) {
         extractAudio: true,
         audioFormat: 'mp3',
       },
-      { stdio: 'inherit' }
+      { stdio: 'inherit' },
     );
     console.log(`\n  ✓ Đã lưu file audio`);
   } catch (audioErr) {

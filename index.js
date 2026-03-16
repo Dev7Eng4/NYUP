@@ -19,6 +19,7 @@ const CHOICES = [
   { name: 'Remake video (xử lý chống fingerprint)', value: 'remake' },
   { name: 'Remake video subtle (tinh tế, video vẫn xem bình thường)', value: 'remakeSubtle' },
   { name: 'Edit video (crop 40% viền + overlay + text giữa màn hình)', value: 'edit' },
+  { name: 'Add overlay (thêm ảnh opacity lên video từ folder background)', value: 'addOverlay' },
   { name: 'Thoát', value: 'exit' },
 ];
 
@@ -184,6 +185,11 @@ async function main() {
     case 'edit': {
       const videoPath = await selectVideoFile();
       if (videoPath) await runScript(path.join(scriptDir, 'edit.js'), [videoPath], { EDIT_VIDEO_PATH: videoPath });
+      break;
+    }
+    case 'addOverlay': {
+      const videoPath = await selectVideoFile();
+      if (videoPath) await runScript(path.join(scriptDir, 'addOverlay.js'), [videoPath], { ADD_VIDEO_PATH: videoPath });
       break;
     }
     case 'test': {

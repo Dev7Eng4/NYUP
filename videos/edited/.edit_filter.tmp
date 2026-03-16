@@ -1,1 +1,0 @@
-[0:v]crop=iw*0.4000:ih*0.4000:iw*0.3000:ih*0.3000,scale=trunc(iw*2.5000/2)*2:trunc(ih*2.5000/2)*2,drawbox=x=0:y=0:w=iw:h=ih:color=black@0.2:t=fill,drawtext=fontfile='fonts/arial.ttf':text='Watermark':x=(w-text_w)/2:y=(h-text_h)/2:fontsize=48:fontcolor=white@0.35[vout]
